@@ -1,0 +1,30 @@
+{
+  "info": {
+    "name": "AI Model Hosting",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{API_BASE}}/health", "host": ["{{API_BASE}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Sentiment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"I love this project but the docs are confusing.\",\n  \"explain\": true\n}"
+        },
+        "url": { "raw": "{{API_BASE}}/v1/predict/sentiment", "host": ["{{API_BASE}}"], "path": ["v1", "predict", "sentiment"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "API_BASE", "value": "https://<api-id>.execute-api.us-east-1.amazonaws.com" }
+  ]
+}

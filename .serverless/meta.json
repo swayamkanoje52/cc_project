@@ -1,0 +1,27 @@
+{
+  "unknown": {
+    "versionFramework": "4.18.2",
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": false,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "command": [
+      "login"
+    ],
+    "options": {},
+    "orgId": "3da12d18-f7af-4048-85fc-99cb41343c33",
+    "orgName": "rhino69",
+    "userId": "DdGwn4xW1f6Tzjp80l",
+    "userName": "rhino69",
+    "serviceProviderAwsCfStackId": null,
+    "serviceProviderAwsCfStackCreated": null,
+    "serviceProviderAwsCfStackUpdated": null,
+    "serviceProviderAwsCfStackStatus": null,
+    "serviceProviderAwsCfStackOutputs": null
+  }
+}

@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Serverless / builds
+.serverless/
+.aws-sam/
+package-lock.json
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

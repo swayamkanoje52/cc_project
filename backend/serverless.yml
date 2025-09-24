@@ -1,0 +1,93 @@
+service: ai-model-hosting
+frameworkVersion: "4"
+
+provider:
+  name: aws
+  runtime: python3.11
+  region: us-east-1
+  stage: ${opt:stage, 'dev'}
+  memorySize: 256
+  timeout: 12
+  logRetentionInDays: 7
+
+  logs:
+    httpApi: true
+
+  httpApi:
+    cors: true  # for demo; lock down in prod
+
+  environment:
+    SERVICE_NAME: ai-model-hosting
+    SENTIMENT_ENDPOINT: ${env:SENTIMENT_ENDPOINT, ''}
+    HF_API_URL: "https://api-inference.huggingface.co/models/distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+    HF_SUMMARY_API_URL: "https://api-inference.huggingface.co/models/sshleifer/distilbart-cnn-12-6"
+    HF_IMAGE_API_URL: "https://api-inference.huggingface.co/models/google/vit-base-patch16-224"
+    HF_CAPTION_API_URL: "https://api-inference.huggingface.co/models/Salesforce/blip-image-captioning-base"
+    HF_TOKEN: ${env:HF_TOKEN, ''}   # current deploy-mode secret
+    MAX_TEXT_CHARS: "4096"
+    MAX_IMAGE_BYTES: "5242880"      # 5 MB
+
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - sagemaker:InvokeEndpoint
+          Resource: "*"
+
+plugins:
+  - serverless-python-requirements
+
+custom:
+  pythonRequirements:
+    dockerizePip: false
+    slim: true
+    strip: true
+    useDownloadCache: true
+    useStaticCache: true
+
+functions:
+  health:
+    handler: handler.health
+    events:
+      - httpApi:
+          path: /health
+          method: GET
+
+  sentiment:
+    handler: handler.sentiment
+    events:
+      - httpApi:
+          path: /v1/predict/sentiment
+          method: POST
+
+  summarize:
+    handler: handler.summarize
+    events:
+      - httpApi:
+          path: /v1/predict/summarize
+          method: POST
+
+  image:
+    handler: handler.image
+    events:
+      - httpApi:
+          path: /v1/predict/image
+          method: POST
+
+  caption:
+    handler: handler.caption
+    events:
+      - httpApi:
+          path: /v1/predict/caption
+          method: POST
+
+package:
+  patterns:
+    - '!node_modules/'
+    - '!tests/'
+    - '!docs/'
+    - '!models/'
+    - '!samples/'
+    - '!postman/'
+    - '!/*.md'
